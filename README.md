@@ -155,13 +155,23 @@ php artisan test
 
 ## Screenshots
 
-Place your captured screenshots inside the `screenshots/` directory:
+### Login Page
+![Login Page](screenshots/login.png)
 
-- `screenshots/login.png` — Login page
-- `screenshots/register.png` — Registration page
-- `screenshots/dashboard-desktop.png` — Dashboard with statistics, filters, and task list
-- `screenshots/dashboard-mobile.png` — Mobile responsive view
-- `screenshots/edit-task.png` — Edit task form
+### Dashboard & Statistics
+![Dashboard](screenshots/dashboard.png)
+
+### Task List & Filtering
+![Task List](screenshots/tasks.png)
+
+---
+
+## Development Approach & Challenges Faced
+
+- **Incremental Architecture:** Built step-by-step—database & policy layer first, followed by session authentication, web CRUD, search/filtering/statistics, Sanctum REST API, and a custom SaaS UI.
+- **Authorization & Isolation:** Enforced `TaskPolicy` on every web and API endpoint and scoped all queries through `$request->user()->tasks()` to prevent cross-user data access.
+- **Offline-Ready Frontend:** When external CDN access was unavailable, replaced Bootstrap CDN dependencies with a self-contained local stylesheet (`public/css/app.css`), inline SVG icons, and vanilla JavaScript.
+- **Route Naming Conflict:** Resolved a route name collision between `web.php` (`tasks.*`) and `api.php` by scoping API routes with `->names('api.tasks')`.
 
 ---
 
